@@ -1,6 +1,6 @@
 CREATE TABLE Empl (
     empno     INT PRIMARY KEY,       
-    ename     VARCHAR(50),           
+    ename     VARCHAR(60),           
     job       VARCHAR(30),          
     mgr       INT,                   
     hiredate  DATE,                  
