@@ -1,0 +1,58 @@
+CREATE TABLE employee (
+    empcode INT PRIMARY KEY,
+    empname VARCHAR(50),
+    empage INT,
+    esalary INT
+);
+
+
+
+import java.sql.*;
+
+public class JdbcInsertExample {
+    public static void main(String[] args) {
+        String url = "jdbc:mysql://localhost:3306/company"; 
+        String user = "root"; 
+        String password = "password";
+
+        String insertQuery = "INSERT INTO employee (empcode, empname, empage, esalary) VALUES (?, ?, ?, ?)";
+
+
+        Object[][] employees = {
+            {101, "Jenny", 25, 10000},
+            {102, "Jacky", 30, 20000},
+            {103, "Joe", 20, 40000},
+            {104, "John", 40, 80000},
+            {105, "Shameer", 25, 90000}
+        };
+
+        try {
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            
+            Connection conn = DriverManager.getConnection(url, user, password);
+
+            
+            PreparedStatement ps = conn.prepareStatement(insertQuery);
+
+          
+            for (Object[] emp : employees) {
+                ps.setInt(1, (int) emp[0]);
+                ps.setString(2, (String) emp[1]);
+                ps.setInt(3, (int) emp[2]);
+                ps.setInt(4, (int) emp[3]);
+                ps.executeUpdate();
+            }
+
+            System.out.println("Data inserted successfully!");
+
+          
+            ps.close();
+            conn.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
